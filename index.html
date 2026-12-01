@@ -418,7 +418,7 @@ const WEEK=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','
    extra = download | enigma | cinema | parole */
 const DAYS=[
  {n:1,size:'big',theme:'violet',icon:'floppy',type:'drop',title:'Il pacchetto di Natale',tile:'Pacchetto di Natale',
-  text:'Il primo regalo sotto l’albero è per tutta la community: scarica i wallpaper natalizi di Time for Nerd per desktop e telefono. E in giornata, sul server, troverete anche le nuove emoji di Natale!',extra:'download'},
+  text:'Il primo regalo sotto l’albero è per tutta la community: scarica i wallpaper natalizi di Time for Nerd per desktop e telefono.',extra:'download'},
  {n:2,size:'wide',theme:'plum',icon:'qmark',type:'enigma',title:'Il primo enigma di Natale',tile:'Primo enigma',
   text:'Sotto l’albero è stato lasciato un enigma. Leggilo con calma, scarta ogni indizio e porta la tua risposta su Discord.',extra:'enigma',cta:'Rispondi su Discord'},
  {n:3,size:'wide',theme:'cyan',icon:'tv',type:'anime',title:'Speciale anime di Natale',tile:'Special anime',
@@ -538,7 +538,7 @@ const BG={plum:'var(--plum-2)',cyan:'var(--cyan)',yellow:'var(--yellow)',orange:
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function extraHTML(d){
   if(d.extra==='download'){const D=CONFIG.download,item=(k,label,sub)=>`<div class="dl-row"><div><strong>${label}</strong><small>${sub}</small></div>${D[k]?`<a class="btn primary" href="${esc(D[k])}" download>Scarica</a>`:'<span class="soon">In arrivo</span>'}</div>`;
-    return `<div class="scroll-box"><span class="box-label">Dentro il pacchetto</span>${item('desktop','Wallpaper desktop','Formato 16:9')}${item('telefono','Wallpaper telefono','Formato verticale')}<p class="dl-note">Le emoji di Natale arrivano in giornata direttamente sul server.</p></div>`}
+    return `<div class="scroll-box"><span class="box-label">Dentro il pacchetto</span>${item('desktop','Wallpaper desktop','Formato 16:9')}${item('telefono','Wallpaper telefono','Formato verticale')}</div>`}
   if(d.extra==='enigma'){const t=CONFIG.enigmi[d.n];
     return `<div class="scroll-box"><span class="box-label">L’enigma</span><p>${t?esc(t):'<i>Il testo dell’enigma apparirà qui.</i>'}</p></div>`}
   if(d.extra==='cinema'){const q=CONFIG.cinema.filter(Boolean);
