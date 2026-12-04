@@ -546,8 +546,8 @@ const CONFIG={
 };
 
 /* ---------- caselle ---------- */
-const SHORT={drop:'Regalo',enigma:'Enigma',anime:'Anime',serata:'Serata',quiz:'Quiz',scrittura:'Scrittura',meme:'Meme',evento:'Evento',creativo:'Creatività',gdr:'GdR',news:'News',sorpresa:'Sorpresa',boss:'Boss'};
-const TYPES={drop:'Regalo per tutti',enigma:'Enigma',anime:'Anime',serata:'Serata di gioco',quiz:'Quiz',scrittura:'Scrittura creativa',meme:'Meme',evento:'Evento',creativo:'Creatività',gdr:'Gioco di ruolo',news:'Time for News',sorpresa:'Sorpresa',boss:'Boss finale'};
+const SHORT={racconto:'Racconto',drop:'Regalo',enigma:'Enigma',anime:'Anime',serata:'Serata',quiz:'Quiz',scrittura:'Scrittura',meme:'Meme',evento:'Evento',creativo:'Creatività',gdr:'GdR',news:'News',sorpresa:'Sorpresa',boss:'Boss'};
+const TYPES={racconto:'Racconto',drop:'Regalo per tutti',enigma:'Enigma',anime:'Anime',serata:'Serata di gioco',quiz:'Quiz',scrittura:'Scrittura creativa',meme:'Meme',evento:'Evento',creativo:'Creatività',gdr:'Gioco di ruolo',news:'Time for News',sorpresa:'Sorpresa',boss:'Boss finale'};
 const WEEK=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 /* n = giorno · size = '' | wide | big | boss · tile = titolo breve dentro la casella
    when/where = orario e luogo · cta = testo del pulsante Discord (assente = niente pulsante)
@@ -561,8 +561,8 @@ const DAYS=[
   text:'Qual è l’episodio natalizio che ti è rimasto nel cuore? Carica lo spezzone del tuo special anime preferito nel canale dedicato e regalalo a tutta la community.',cta:'Carica lo spezzone'},
  {n:4,size:'',theme:'magenta',icon:'smile',type:'drop',title:'Le emoji di Natale',tile:'Emoji di Natale',
   text:'Il regalo di oggi è sul server: escono le emoji personalizzate di Time for Nerd in versione natalizia. Corri sul nostro canale Discord e inizia a usarle!',cta:'Vai alle emoji'},
- {n:5,size:'wide',theme:'yellow',icon:'pad',type:'serata',title:'Gioco che consigli, gioco che si gioca',tile:'Gioco consigliato',
-  text:'Porta il tuo gioco del cuore come fosse un regalo da scartare: ognuno consiglia il suo, se ne sceglie uno e si gioca tutti insieme.',when:'Ore 21:30',where:'Sul server',cta:'Partecipa'},
+ {n:5,size:'wide',theme:'yellow',icon:'pad',type:'racconto',title:'Il mio primo videogioco',tile:'Primo videogioco',
+  text:'Premi start sui ricordi: raccontaci un aneddoto sul tuo primo videogioco. La console trovata sotto l’albero, la cartuccia prestata da un amico, la partita che non finivi mai… scrivilo nel nostro canale Discord.',cta:'Racconta il tuo aneddoto'},
  {n:6,size:'wide',theme:'orange',icon:'clap',type:'quiz',title:'Cine-quiz sotto l’albero',tile:'Cine-quiz',
   text:'Domande sul mondo del cinema da scartare una alla volta, come pacchetti. Scrivi le tue risposte su Discord e scopri quanto ne sai davvero.',extra:'cinema',cta:'Rispondi su Discord'},
  {n:7,size:'',theme:'plum',icon:'pencil',type:'scrittura',title:'La fiaba stravolta',tile:'Fiaba stravolta',
