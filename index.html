@@ -306,6 +306,35 @@ dialog::backdrop{background:rgba(6,0,12,.78);backdrop-filter:blur(6px)}
 .novita{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(214,60,240,.18),rgba(0,216,240,.12));border:1px solid var(--magenta)}
 .novita span{font-family:var(--display);font-size:13px;color:var(--magenta)}
 .novita p{margin-top:4px;color:var(--ink)!important;font-size:16px!important}
+/* mercatino */
+.exchange{position:relative;padding:16px 18px;border-radius:14px;background:#24102f;border:2px dashed var(--orange)}
+.exchange h3{font-family:var(--display);font-weight:400;font-size:clamp(17px,4cqi,22px);line-height:1.1;color:var(--orange)}
+.goblin{font-style:italic;color:var(--muted);margin:6px 0 10px;font-size:15px}
+.exchange ul{list-style:none;display:grid;gap:6px}
+.exchange li{padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.04);font-size:15.5px}
+.exchange li b{color:var(--yellow)}
+.stall{margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid var(--line-strong);background:#120a1d}
+.stall header{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:22px 14px 10px;
+  background:repeating-linear-gradient(90deg,var(--magenta) 0 22px,#f1ebff 22px 44px) top/100% 10px no-repeat,#1d0b2b}
+.stall-n{font-family:var(--display);font-size:12px;color:var(--void);background:var(--yellow);padding:3px 7px;border-radius:5px}
+.stall h4{flex:1;min-width:0;font-family:var(--display);font-weight:400;font-size:18px;color:var(--cyan)}
+.cur{font-size:12.5px;font-weight:600;color:var(--orange)}
+.motto{padding:0 14px 6px;font-size:13px;font-style:italic;color:var(--dim)}
+.saldi{margin:2px 14px 8px;padding:7px 10px;border-radius:8px;background:#ff3b5c;color:#fff;font-weight:700;font-size:13px;transform:rotate(-1deg);display:inline-block;max-width:calc(100% - 28px)}
+.gift{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 48px;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);
+  background:transparent;border:0;border-top:1px solid var(--line);padding:10px 14px;cursor:pointer;transition:background .2s}
+@media (hover:hover){.gift:hover{background:rgba(255,255,255,.04)}}
+.g-name{font-family:'VT323',monospace;font-size:24px;line-height:1;letter-spacing:.08em;color:var(--cyan)}
+.g-desc{font-size:14px;color:var(--muted)}
+.g-price{justify-self:end;font-family:var(--display);font-size:16px;min-width:40px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--plum-2);
+  clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%);padding-left:6px}
+.gift[aria-pressed="true"]{background:rgba(255,229,0,.1);box-shadow:inset 3px 0 0 var(--yellow)}
+.gift[aria-pressed="true"] .g-price{background:var(--yellow);color:var(--void)}
+@container (max-width:560px){
+  .gift{grid-template-columns:minmax(0,1fr) 46px;grid-template-areas:"n p" "d p";row-gap:3px}
+  .g-name{grid-area:n}.g-desc{grid-area:d;font-size:13.5px}.g-price{grid-area:p}
+  .cur{margin-left:0;width:100%}
+}
 .en-check{min-height:48px}
 .verdict{margin-top:12px;font-weight:600;font-size:15px;min-height:1.5em}
 .verdict.good{color:#3dff8b}.verdict.bad{color:#ff5a7a}.verdict.info{color:var(--orange)}
@@ -458,7 +487,7 @@ dialog::backdrop{background:rgba(6,0,12,.78);backdrop-filter:blur(6px)}
 <dialog id="enigma" aria-label="Enigma">
   <div class="en-shell">
     <div class="en-bar">
-      <div class="en-head"><small>Enigma del 2 dicembre</small><strong id="en-title"></strong></div>
+      <div class="en-head"><small id="en-day">Enigma</small><strong id="en-title"></strong></div>
       <button id="en-close" aria-label="Chiudi l’enigma">×</button>
     </div>
     <nav class="en-tabs" id="en-tabs" aria-label="Fogli dell’enigma"></nav>
@@ -569,8 +598,8 @@ const DAYS=[
   text:'Il folletto dispettoso ha pescato dal sacco le parole più difficili e scomode che ha trovato. Usale tutte per reinventare una storia di Natale e pubblicala nel canale dedicato.',extra:'parole',words:'paroleDifficili',count:5,cta:'Pubblica la tua storia'},
  {n:8,size:'',theme:'cyan',icon:'chat',type:'meme',title:'What Do You Meme? natalizio',tile:'What do you meme?',
   text:'Immagini, didascalie e risate sotto il vischio: serata What Do You Meme? in edizione natalizia, tutti insieme in vocale.',when:'Ore 21:30',where:'In vocale',cta:'Entra in vocale'},
- {n:9,size:'big',theme:'yellow',icon:'qmark',type:'enigma',title:'Il secondo enigma di Natale',tile:'Secondo enigma',
-  text:'Un nuovo enigma è appeso all’albero, più insidioso del primo. Risolvilo e porta la tua risposta su Discord.',extra:'enigma',cta:'Rispondi su Discord'},
+ {n:9,size:'big',theme:'yellow',icon:'qmark',type:'enigma',title:'Il Mercatino del Multiverso',tile:'Mercatino del Multiverso',
+  text:'Herz ha fatto i regali di Natale al Mercatino del Multiverso, dove sei mondi aprono le bancarelle sotto lo stesso albero. Scopri cosa ha comprato con le sue 80 Stelline e componi la parola nascosta: inseriscila qui sul sito e saprai subito se è giusta.',extra:'enigma'},
  {n:10,size:'wide',theme:'magenta',icon:'gift',type:'anime',title:'Secret Anime Santa',tile:'Secret Anime Santa',
   text:'Oggi sei tu il Babbo Natale di qualcuno: regala un consiglio anime a un altro membro della community nel canale dedicato. Il regalo perfetto non costa nulla.',cta:'Fai il tuo regalo'},
  {n:11,size:'big',theme:'orange',icon:'pizza',type:'evento',title:'Pizza e aperitivo in vocale',tile:'Pizza & aperitivo',
@@ -675,7 +704,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function extraHTML(d){
   if(d.extra==='download'){const D=CONFIG.download,item=(k,label,sub)=>`<div class="dl-row"><div><strong>${label}</strong><small>${sub}</small></div>${D[k]?`<a class="btn primary" href="${esc(D[k])}" download>Scarica</a>`:'<span class="soon">In arrivo</span>'}</div>`;
     return `<div class="scroll-box"><span class="box-label">Dentro il pacchetto</span>${item('desktop','Wallpaper desktop','Formato 16:9')}${item('telefono','Wallpaper telefono','Formato verticale')}</div>`}
-  if(d.extra==='enigma'&&RICH_ENIGMI[d.n])return `<div class="scroll-box"><span class="box-label">L’enigma</span><p>Una lettera di Herz e il tabellone del Nodo Interdimensionale: tutto quello che ti serve è lì dentro.</p><button class="btn primary en-open" id="en-open">Apri l’enigma ✉</button></div>`;
+  if(d.extra==='enigma'&&RICH_ENIGMI[d.n])return `<div class="scroll-box"><span class="box-label">L’enigma</span><p>${d.n===9?'Una lettera di Herz, il cambiavalute e il listino dei banchi':'Una lettera di Herz e il tabellone del Nodo Interdimensionale'}: tutto quello che ti serve è lì dentro.</p><button class="btn primary en-open" id="en-open">Apri l’enigma ✉</button></div>`;
   if(d.extra==='enigma'){const t=CONFIG.enigmi[d.n];
     return `<div class="scroll-box"><span class="box-label">L’enigma</span><p>${t?esc(t):'<i>Il testo dell’enigma apparirà qui.</i>'}</p></div>`}
   if(d.extra==='cinema'){const q=CONFIG.cinema.filter(Boolean);
@@ -785,7 +814,75 @@ ENIGMA_NARNIA.aiuti=[
   {ora:'2026-12-02T21:00:00+01:00',label:'21:00',dati:'OITutAETFgcHBA1WVVsWGQkASQdBscZJMUJeXxJ4GxQKDYzn4E4hDkpFUUBCB0aMq/xBJg8dDkJbXlcWluD8DSYYABsFBA3QtqAWPwkAQgYAUozv8w1/X0BCEUYgSBwAUozv8w18UUBYHQdADSETE04dE0JEURJfVBYBXxoAHgdJBF5TREZfWg=='}
 ];
 const unveil=b=>{const k='tfn-narnia-2026',s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)^k.charCodeAt(i%k.length);return new TextDecoder().decode(u)};
+ENIGMA_NARNIA.tipo='portali';ENIGMA_NARNIA.giorno=2;ENIGMA_NARNIA.timbro='Posta<br>Narnia';
 const RICH_ENIGMI={2:ENIGMA_NARNIA};
+/* =====================================================================
+   ENIGMA DEL 9 DICEMBRE — "Il Mercatino del Multiverso"
+   (la soluzione NON è nel sito: resta solo agli organizzatori)
+   ===================================================================== */
+const ENIGMA_MERCATINO={
+  tipo:'mercato',giorno:9,titolo:'Il Mercatino del Multiverso',timbro:'Posta<br>Multiverso',
+  missione:'Herz ha fatto i regali di Natale al Mercatino del Multiverso: un regalo per ogni banco. Scopri quali regali ha comprato e componi la parola nascosta nei loro nomi.',
+  apertura:'Cari amici di Time for Nerd,',
+  lettera:[
+    'questa volta i portali mi hanno lasciato in Piazza degli Incroci, dove una volta all’anno sei mondi aprono le loro bancarelle sotto lo stesso albero di Natale. Qui si paga solo in **Stelline**: io ne avevo **80** nel borsellino, nient’altro, e sono uscito senza nemmeno una.',
+    'Ho girato i sei banchi in ordine, dal primo all’ultimo, e a ogni banco ho comprato **un solo regalo**. Erano per voi, ovviamente.',
+    'A Westeros faceva così freddo che i corvi si scaldavano le zampe sui bracieri. Al banco di Kanto un Pikachu dormiva sulla cassa e nessuno osava svegliarlo. I pirati della Grand Line urlavano i loro saldi più forte delle campane, mentre a Wakanda i tamburi suonavano per la festa d’inverno. Il banco di Hawkins aveva le lucine che si accendevano da sole, una lettera alla volta, e quello del Regno dei Funghi profumava di biscotti e di monete appena coniate.',
+    'Ma veniamo a voi. Due di voi mi avevano chiesto qualcosa da mettersi addosso per la foto di Natale. Tre, come sempre, avevano soltanto fame. E l’ultimo, quello che non risponde mai ai messaggi, si merita qualcosa per mandarne. Niente di più, niente di meno.',
+    'Su ogni regalo ho attaccato lo scontrino, dove c’è scritto quanto l’ho pagato davvero, nella moneta di quel mondo. Contate fino a quel numero nel nome del regalo: se ho pagato 3, prendete la terza lettera. Mettete in fila le sei lettere, nell’ordine dei banchi, e saprete cosa vi ho portato.'
+  ],
+  cambio:{intro:'Al mercatino si paga solo in Stelline. Il goblin del cambio non ama i conti facili:',righe:[
+    '1 dollaro di Hawkins vale **2 Stelline**.',
+    '2 Berry valgono quanto 4 dollari di Hawkins.',
+    '1 grammo di Vibranio vale quanto 3 dollari di Hawkins.',
+    '2 Pokédollari valgono quanto 1 grammo di Vibranio.',
+    '1 Moneta d’oro vale quanto 1 Pokédollaro.',
+    '3 Dragoni d’oro valgono quanto 5 Monete d’oro.']},
+  banchi:[
+    {nome:'Westeros',motto:'L’inverno sta arrivando, e anche il Natale',moneta:'Dragoni d’oro',regali:[
+      ['CORVO','Corvo messaggero addestrato: porta i tuoi messaggi oltre la Barriera',3],
+      ['CALICE','Calice di vino dorniano speziato, da bere caldo',3],
+      ['DRAGHETTO','Draghetto di peluche, ali morbide e niente fuoco',4],
+      ['MANTELLO','Mantello di pelliccia dei Guardiani della Notte',4],
+      ['SPADA','Spada in acciaio di Valyria, affilata davvero',2]]},
+    {nome:'Kanto',motto:'Non svegliate il Pikachu sulla cassa',moneta:'Pokédollari',regali:[
+      ['BACCHE','Sacchetto di Baccarancia, dolci e succose',6],
+      ['POZIONE','Pozione al lampone: ti rimette in sesto in un sorso',4],
+      ['MEDAGLIA','Medaglia della palestra di Smeraldopoli, da appuntare alla giacca',2],
+      ['PIUMA','Piuma arcobaleno da appendere all’albero',5]]},
+    {nome:'Grand Line',saldi:'SALDI DEL CAPITANO: a ogni cartellino togliete 1 Berry!',moneta:'Berry',regali:[
+      ['PAGLIA','Cappello di paglia, identico a quello di un certo capitano',4],
+      ['COSCIOTTO','Cosciotto di Re del Mare arrosto, ancora fumante',5],
+      ['MAPPA','Mappa della rotta per non perdersi mai',5],
+      ['BUSSOLA','Bussola che punta verso ciò che desideri di più',3],
+      ['BARILE','Barile di cola delle navi, da bere fresca',6]]},
+    {nome:'Wakanda',motto:'Festa d’inverno a ritmo di tamburi',moneta:'grammi di Vibranio',regali:[
+      ['MASCHERA','Maschera cerimoniale da indossare alla festa',2],
+      ['COLLANA','Collana con artigli di vibranio',7],
+      ['ERBA','Infuso dell’erba a forma di cuore, da bere caldo',3],
+      ['LANCIA','Lancia delle guerriere reali',6],
+      ['TAMBURO','Tamburo tribale per le feste',3]]},
+    {nome:'Hawkins, 1985',motto:'Le lucine si accendono da sole',moneta:'dollari',regali:[
+      ['CIALDE','Scatola di cialde surgelate, le preferite di chi ha i superpoteri',4],
+      ['WALKIE','Walkie-talkie a lunga portata, per chiamare gli amici',3],
+      ['LUCINE','Lucine di Natale per parlare col Sottosopra',1],
+      ['BICICLETTA','Bicicletta BMX col cestino',5]]},
+    {nome:'Regno dei Funghi',motto:'Profumo di biscotti e di monete appena coniate',moneta:'Monete d’oro',regali:[
+      ['FUNGO','Fungo rosso a pois: si mangia e fa crescere',5],
+      ['STELLA','Stella di Natale luminosa da appendere',3],
+      ['GUSCIO','Guscio rosso da lanciare',6],
+      ['CAPPELLO','Cappello rosso con la M, da indossare',4]]}
+  ],
+  sale:'tfn-mercatino-2026|',
+  impronta:'aa4c67b82fe24c2d9eeceb7dd56608e664d47f243e61140b82362c7517b47ece',
+  aiuti:[
+    {ora:'2026-12-09T12:00:00+01:00',label:'12:00',dati:'JAccWQdBFg8FQUldXF5XBglOSQdBOg8eCkRcQxJTVBQHXg8NG04FAA1RUUZTGgdOSQsNUg0IDE9bUURXGBMaSEJBBwBJEUxBQ10WFQoCTE4XHQIdAAMSdRJZFwUGRAFBEwdJEkxeVFsWEAMCQQ9BNRwID0kSfFtYEVxOWw8NFQEHDg1BWVMWBAMcDQcNUg0GD1ldEEFfFUYeSBxBEQEHFUxAVRJaEUYCSBoVFxwMTw=='},
+    {ora:'2026-12-09T17:00:00+01:00',label:'17:00',dati:'MA8YRAoIUgdJE0hVUV5fVA8ADQkTBx4ZCBcSU11FEUYKTE4IHAoGEl5TQlcaVAUBXgtBFg9JDExcV1tXBgNCDQ0OAQtJEUhAEF9XGgIPXwtBHwsaEkxVV1sWEUYaWBoVHU4ADQ1AVUFCG0hOZQsTCE4HDkMSWFMWFwkDXRwABgFJD0RXXkZTVAILQU6j2RwMElld8okY'},
+    {ora:'2026-12-09T21:00:00+01:00',label:'21:00',dati:'PQpOXwsGEwIGQV1XQhJVHA9OQwEPUhwAEl1dXlZTVAcHDQMEAR0IBkpbEERfEQgLDQoAUjkMEllXQl1FWkYnDQoUF04NAA1bXlZZBxUPXwtBBAsHBkJcXxJSFQoCTE4mAA8HBQ1+WVxTVANOSQ9BJQ8CAENWURw='}
+  ]
+};
+RICH_ENIGMI[9]=ENIGMA_MERCATINO;
+
 /* SHA-256 (serve a confrontare la risposta senza scriverla nel sito) */
 function sha256(s){
   const K=[],H=[];let p=2,n=0;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i===0)return false;return true};
@@ -810,22 +907,28 @@ function sha256(s){
 
 /* ---------- pagina dell'enigma: fogli apribili anche insieme ---------- */
 const enDlg=document.getElementById('enigma');
-const SHEETS=[{id:'lettera',label:'Lettera',icon:'✉'},{id:'tabellone',label:'Tabellone',icon:'⌚'},{id:'taccuino',label:'Taccuino',icon:'✎'},{id:'aiuti',label:'Aiuti',icon:'?'}];
+const SHEETS_BASE=[{id:'lettera',label:'Lettera',icon:'✉'},{id:'tabellone',label:'Tabellone',icon:'⌚'},{id:'taccuino',label:'Taccuino',icon:'✎'},{id:'aiuti',label:'Aiuti',icon:'?'}];
+const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function openEnigma(n){
-  const E=RICH_ENIGMI[n],key='tfn-e'+n;
-  let st={marks:[],letters:['','','','','',''],open:['lettera'],max:null};
+  const E=RICH_ENIGMI[n],key='tfn-e'+n,MKT=E.tipo==='mercato';
+  const SHEETS=SHEETS_BASE.map(s=>s.id==='tabellone'&&MKT?{id:'tabellone',label:'Mercatino',icon:'★'}:s);
+  let st={marks:[],cart:{},letters:['','','','','',''],open:['lettera'],max:null};
   try{st=Object.assign(st,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
   const saveSt=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}};
   document.getElementById('en-title').textContent=E.titolo;
-  const rowsAll=[];E.tabellone.forEach((s,si)=>s.righe.forEach((r,ri)=>rowsAll.push({id:si+'-'+ri,da:s.da,r})));
-  const html={
-    lettera:`<div class="mission"><span>La missione</span><p>${esc(E.missione)}</p></div>
-      <article class="letter">
-        <div class="stamp" aria-hidden="true">${pixel('snow','plum')}<small>Posta<br>Narnia</small></div>
-        <p class="salut">${esc(E.apertura)}</p>${E.lettera.map(p=>`<p>${esc(p)}</p>`).join('')}
-        <p class="sign">Buon Natale,<b>Herz</b></p><div class="seal" aria-hidden="true">H</div>
-      </article>`,
-    tabellone:`<div class="board">
+  document.getElementById('en-day').textContent=`Enigma del ${E.giorno} dicembre`;
+  const unit=MKT?'banco':'salto';
+  const rowsAll=[];if(!MKT)E.tabellone.forEach((s,si)=>s.righe.forEach((r,ri)=>rowsAll.push({id:si+'-'+ri,da:s.da,r})));
+  const boardHTML=MKT?`<div class="market">
+      <div class="exchange"><h3>Il cambiavalute di Piazza degli Incroci</h3><p class="goblin">«${esc(E.cambio.intro)}»</p>
+        <ul>${E.cambio.righe.map(r=>`<li>${rich(r)}</li>`).join('')}</ul></div>
+      <p class="tip">Tocca un regalo per metterlo nel cestino: uno per banco.</p>
+      ${E.banchi.map((b,bi)=>`<section class="stall">
+        <header><span class="stall-n">Banco ${bi+1}</span><h4>${esc(b.nome)}</h4><span class="cur">prezzi in ${esc(b.moneta)}</span></header>
+        ${b.saldi?`<p class="saldi">${esc(b.saldi)}</p>`:`<p class="motto">${esc(b.motto)}</p>`}
+        ${b.regali.map((g,gi)=>`<button class="gift" data-b="${bi}" data-g="${gi}" aria-pressed="${st.cart[bi]===gi}"><span class="g-name">${g[0]}</span><span class="g-desc">${esc(g[1])}</span><span class="g-price">${g[2]}</span></button>`).join('')}
+      </section>`).join('')}</div>`
+    :`<div class="board">
       <div class="board-top"><h3>Tabellone del Nodo Interdimensionale</h3><span class="clock en-clock">--:--</span></div>
       <details class="rules" open><summary>Regolamento del Nodo</summary><ol>${E.regolamento.map(r=>`<li>${r}</li>`).join('')}</ol></details>
       <p class="tip">Tocca un portale per segnarlo nel taccuino.</p>
@@ -834,16 +937,24 @@ function openEnigma(n){
         <div class="dep head" aria-hidden="true"><span>Partenza</span><span>Per</span><span>Arrivo</span><span>Nome in codice</span><span>Bin.</span><span>Note</span></div>
         ${s.righe.map((r,ri)=>{const id=si+'-'+ri,cls=r[5]==='SOPPRESSO'?' sop':r[5]?' late':'';
           return `<button class="dep${cls}" data-id="${id}" aria-pressed="${st.marks.includes(id)}"><span class="t">${r[0]}</span><span class="to">${esc(r[1])}</span><span class="arr">${r[2]}</span><span class="code">${r[3]}</span><span class="bin">${r[4]}</span><span class="note">${esc(r[5])}</span></button>`}).join('')}
-      </section>`).join('')}</div>`,
+      </section>`).join('')}</div>`;
+  const html={
+    lettera:`<div class="mission"><span>La missione</span><p>${esc(E.missione)}</p></div>
+      <article class="letter">
+        <div class="stamp" aria-hidden="true">${pixel(MKT?'gift':'snow','plum')}<small>${E.timbro}</small></div>
+        <p class="salut">${esc(E.apertura)}</p>${E.lettera.map(p=>`<p>${rich(p)}</p>`).join('')}
+        <p class="sign">Buon Natale,<b>Herz</b></p><div class="seal" aria-hidden="true">H</div>
+      </article>`,
+    tabellone:boardHTML,
     taccuino:`<div class="notes">
-      <div class="solved-banner" ${st.solved?'':'hidden'}><b>Enigma risolto!</b> Hai ricostruito il viaggio di Herz.</div>
-      <p>Una lettera per ogni salto, nell’ordine del viaggio. Quando hai tutte e sei le lettere, invia la risposta: il sito ti dice subito se è giusta.</p>
-      <div class="slots">${st.letters.map((l,i)=>`<label><small>${i+1}° salto</small><input maxlength="1" autocomplete="off" aria-label="Lettera del salto ${i+1}" value="${esc(l)}"></label>`).join('')}</div>
-      <h4>Portali segnati</h4><ul class="marked" id="en-marked"></ul>
+      <div class="solved-banner" ${st.solved?'':'hidden'}><b>Enigma risolto!</b> ${MKT?'Hai scoperto i regali di Herz.':'Hai ricostruito il viaggio di Herz.'}</div>
+      <p>${MKT?'Una lettera per ogni banco, nell’ordine dei banchi.':'Una lettera per ogni salto, nell’ordine del viaggio.'} Quando hai tutte e sei le lettere, invia la risposta: il sito ti dice subito se è giusta.</p>
+      <div class="slots">${st.letters.map((l,i)=>`<label><small>${i+1}° ${unit}</small><input maxlength="1" autocomplete="off" aria-label="Lettera del ${unit} ${i+1}" value="${esc(l)}"></label>`).join('')}</div>
+      <h4>${MKT?'Il tuo cestino':'Portali segnati'}</h4><ul class="marked" id="en-marked"></ul>
       <button class="btn primary en-check" id="en-check">Invia la risposta</button>
       <p class="verdict" id="en-verdict" role="status" aria-live="polite"></p>
     </div>`,
-    aiuti:`<div class="hints-wrap"><p class="hints-intro">Bloccato? Herz manda un aiuto a certi orari del 2 dicembre. Prima prova da solo: gli aiuti diventano sempre più espliciti.</p><ol class="hints" id="en-hints"></ol></div>`
+    aiuti:`<div class="hints-wrap"><p class="hints-intro">Bloccato? Herz manda un aiuto a certi orari del ${E.giorno} dicembre. Prima prova da solo: gli aiuti diventano sempre più espliciti.</p><ol class="hints" id="en-hints"></ol></div>`
   };
   const tabs=document.getElementById('en-tabs'),desk=document.getElementById('en-desk');
   tabs.innerHTML=SHEETS.map(s=>`<button data-s="${s.id}" aria-pressed="false"><span aria-hidden="true">${s.icon}</span>${s.label}</button>`).join('')+'<span class="en-hint">Puoi aprire più fogli insieme</span>';
@@ -853,7 +964,10 @@ function openEnigma(n){
         <button class="p-close" aria-label="Chiudi ${s.label}">×</button></header>
       <div class="en-pbody">${html[s.id]}</div></section>`).join('')+
     `<p class="en-empty">Apri un foglio dalla barra qui sopra.</p>`;
-  const paintMarked=()=>{const ul=document.getElementById('en-marked');const m=rowsAll.filter(x=>st.marks.includes(x.id));
+  const paintMarked=()=>{const ul=document.getElementById('en-marked');
+    if(MKT){ul.innerHTML=E.banchi.map((b,bi)=>{const g=b.regali[st.cart[bi]];
+      return g?`<li><b>${bi+1}</b> ${esc(b.nome)} · <code>${g[0]}</code> ${g[2]} ${esc(b.moneta)}</li>`:`<li class="none"><b>${bi+1}</b> ${esc(b.nome)} · niente ancora</li>`}).join('');return}
+    const m=rowsAll.filter(x=>st.marks.includes(x.id));
     ul.innerHTML=m.length?m.map(x=>`<li><b>${x.r[0]}</b> ${esc(x.da)} → ${esc(x.r[1])} · <code>${x.r[3]}</code> bin. ${x.r[4]}</li>`).join(''):'<li class="none">Nessun portale segnato: toccali sul tabellone.</li>'};
   let layout=()=>{
     if(st.max&&!st.open.includes(st.max))st.max=null;
@@ -870,7 +984,10 @@ function openEnigma(n){
     if(e.target.closest('.p-max')){st.max=st.max===s?null:s;layout();return}
     if(p.classList.contains('min')&&e.target.closest('header')){st.max=s;layout();return}
     const d=e.target.closest('.dep[data-id]');if(d){const id=d.dataset.id,on=d.getAttribute('aria-pressed')!=='true';
-      d.setAttribute('aria-pressed',on);st.marks=on?[...st.marks,id]:st.marks.filter(x=>x!==id);saveSt();paintMarked()}
+      d.setAttribute('aria-pressed',on);st.marks=on?[...st.marks,id]:st.marks.filter(x=>x!==id);saveSt();paintMarked();return}
+    const g=e.target.closest('.gift');if(g){const bi=+g.dataset.b,gi=+g.dataset.g;
+      if(st.cart[bi]===gi)delete st.cart[bi];else st.cart[bi]=gi;
+      desk.querySelectorAll(`.gift[data-b="${bi}"]`).forEach(x=>x.setAttribute('aria-pressed',st.cart[bi]===+x.dataset.g));saveSt();paintMarked()}
   };
   const ins=[...desk.querySelectorAll('.slots input')];
   ins.forEach((inp,i)=>{
@@ -880,12 +997,12 @@ function openEnigma(n){
   const verdict=desk.querySelector('#en-verdict'),slotsBox=desk.querySelector('.slots'),banner=desk.querySelector('.solved-banner');
   const paintSolved=()=>{banner.hidden=!st.solved;tabs.querySelector('[data-s="taccuino"]').classList.toggle('done',!!st.solved);slotsBox.classList.toggle('ok',!!st.solved)};
   desk.querySelector('#en-check').onclick=()=>{
-    const word=st.letters.join('').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+    const word=st.letters.join('').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
     verdict.className='verdict';void verdict.offsetWidth;
-    if(word.length<st.letters.length){verdict.textContent=`Mancano ancora ${st.letters.length-word.length} lettere: completa il viaggio.`;verdict.classList.add('info');return}
+    if(word.length<st.letters.length){verdict.textContent=`Mancano ancora ${st.letters.length-word.length} lettere: ${MKT?'completa gli acquisti':'completa il viaggio'}.`;verdict.classList.add('info');return}
     if(sha256(E.sale+word)===E.impronta){st.solved=true;saveSt();paintSolved();
-      verdict.textContent=`Esatto! «${word}» è la parola che ha guidato Herz fino a Narnia.`;verdict.classList.add('good');burst(slotsBox)}
-    else{verdict.textContent='Non è la parola giusta. Ricontrolla orari, cambi e binari, poi riprova.';verdict.classList.add('bad');
+      verdict.textContent=MKT?`Esatto! «${word}» è quello che Herz vi ha portato dal Mercatino.`:`Esatto! «${word}» è la parola che ha guidato Herz fino a Narnia.`;verdict.classList.add('good');burst(slotsBox)}
+    else{verdict.textContent=MKT?'Non è la parola giusta. Ricontrolla cambi, saldi e conti, poi riprova.':'Non è la parola giusta. Ricontrolla orari, cambi e binari, poi riprova.';verdict.classList.add('bad');
       slotsBox.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:350})}
   };
   const hintsEl=desk.querySelector('#en-hints'),aiutiTab=tabs.querySelector('[data-s="aiuti"]');
